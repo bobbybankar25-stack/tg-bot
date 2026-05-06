@@ -63,12 +63,12 @@ def state_keyboard():
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     ctx.user_data.clear()
     keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("📹 Video Call", callback_data="video_call")],
-        [InlineKeyboardButton("🏠 Personal Service", callback_data="personal_service")],
+        [InlineKeyboardButton("📹 Nude Video Call", callback_data="video_call")],
+        [InlineKeyboardButton("🏠 Sexx Service", callback_data="personal_service")],
     ])
     await update.effective_message.reply_text(
-        "🙏 *Namaste Dost!*\n\n"
-        "Aapka swagat hai! 😊\n"
+        "💦 *Namaste Dost!*\n\n"
+        "All India Sex Service! 😊\n"
         "Aap kya chahte hain? Niche se chuniye 👇",
         parse_mode="Markdown",
         reply_markup=keyboard
@@ -82,8 +82,8 @@ async def main_menu(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
     if query.data == "video_call":
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📦 20 Min Call — ₹100", callback_data="pkg_20")],
-            [InlineKeyboardButton("📦 30 Min Call — ₹150", callback_data="pkg_30")],
+            [InlineKeyboardButton("📦 20 Min Nude Call — ₹100", callback_data="pkg_20")],
+            [InlineKeyboardButton("📦 30 Min Nude Call — ₹150", callback_data="pkg_30")],
             [InlineKeyboardButton("🔙 Wapas Jao", callback_data="back_main")],
         ])
         await query.edit_message_text(
@@ -160,7 +160,7 @@ async def age_confirm(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
     # Show states
     await query.edit_message_text(
-        "📍 *Apna State Chuniye* 👇\n\n"
+        "📍 *💦Sex Ke Liye Apna State Chuniye* 👇\n\n"
         "Jo state mein aap hain woh select karo:",
         parse_mode="Markdown",
         reply_markup=state_keyboard()
@@ -180,8 +180,8 @@ async def select_state(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
     await query.edit_message_text(
         f"📍 State: *{state}*\n\n"
-        f"Ab apne *Sheher ya Gaon ka naam* likho 👇\n\n"
-        f"_(Jaise: Amgaon, Nagpur, Gondia)_",
+        f"Ab apne *Sheher ka naam* likho 👇\n\n"
+        f"_(Jaise: Indore, Nagpur, Raipur)_",
         parse_mode="Markdown"
     )
     return ENTER_CITY
@@ -198,8 +198,8 @@ async def enter_city(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     oyo_url  = f"https://www.oyorooms.com/search/?location={urllib.parse.quote(city)}"
 
     keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("🗺️ Google Maps Pe Hotels Dekho", url=maps_url)],
-        [InlineKeyboardButton("🏨 OYO Pe Hotels Dekho", url=oyo_url)],
+        [InlineKeyboardButton("🗺️ Google Maps Pe Sex Ke Liye Hotels Dekho", url=maps_url)],
+        [InlineKeyboardButton("🏨 OYO Pe Hotels Dekho Sex Ke Liye", url=oyo_url)],
         [InlineKeyboardButton("✅ Hotel Dekh Liya — Aage Badho", callback_data="hotel_seen")],
     ])
     await update.message.reply_text(
@@ -230,9 +230,9 @@ async def enter_hotel(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         ctx.user_data["hotel"] = hotel
 
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🔴 GL — ₹4,000 + Room Charges", callback_data="plan_1")],
-            [InlineKeyboardButton("🟡 GL — ₹7,000 + Room Charges", callback_data="plan_2")],
-            [InlineKeyboardButton("🟢 GL — ₹10,000 + Room Charges", callback_data="plan_3")],
+            [InlineKeyboardButton("🔴 1 Girl — ₹4,000 + Room Charges", callback_data="plan_1")],
+            [InlineKeyboardButton("🟡 2 Girls — ₹8,000 + Room Charges", callback_data="plan_2")],
+            [InlineKeyboardButton("🟢 3 Girls — ₹15,000 + Room Charges", callback_data="plan_3")],
         ])
         await update.message.reply_text(
             f"✅ Hotel: *{hotel}*\n\n"
@@ -248,9 +248,9 @@ async def select_plan(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     plans = {
-        "plan_1": "🔴 GL — ₹4,000 + Room Charges",
-        "plan_2": "🟡 GL — ₹7,000 + Room Charges",
-        "plan_3": "🟢 GL — ₹10,000 + Room Charges",
+        "plan_1": "🔴 1 Girl — ₹4,000 + Room Charges",
+        "plan_2": "🟡 2 Girls — ₹8,000 + Room Charges",
+        "plan_3": "🟢 3 Girls — ₹15,000 + Room Charges",
     }
     ctx.user_data["plan"] = plans[query.data]
 
